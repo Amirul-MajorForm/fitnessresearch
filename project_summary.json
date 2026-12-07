@@ -1,0 +1,97 @@
+{
+  "project": "Fitness Studio Research: interactive lead magnet for majorform.co",
+  "last_updated": "2026-12-07",
+  "goal": {
+    "summary": "An interactive research dashboard (not a blog post) on Singapore fitness studios, hosted on majorform.co, that captures leads for a free MajorForm audit.",
+    "data_sources": ["Signal dashboard outputs (ads, Instagram, TikTok, Google reviews)", "MajorForm SEO + GEO audit tool"],
+    "conversion": "Visitors see market insights for free, then give an email to unlock their own studio's full scorecard or request an audit."
+  },
+  "feasibility": {
+    "verdict": "Yes, buildable",
+    "architecture": [
+      "Collect data per studio (Signal, SEO + GEO audit, Apify scrapers)",
+      "Analyse into one structured dataset (JSON)",
+      "Standalone interactive HTML/JS page embedded on majorform.co or hosted on a subdomain",
+      "Email gate that sends leads to a CRM and triggers the audit"
+    ]
+  },
+  "dashboard_concepts": [
+    {"id": 1, "name": "Studio map", "description": "Singapore map with a pin per studio, filters by category, colour by score, click for a partly locked scorecard."},
+    {"id": 2, "name": "Scroll story", "description": "Chapters that change a pinned graphic as the visitor scrolls."},
+    {"id": 3, "name": "Say vs. Hear gap", "description": "Slope chart comparing themes in studio ads and posts with themes in reviews."},
+    {"id": 4, "name": "AI readiness", "description": "Originally 'AI visibility'. Renamed because the SEO + GEO tool measures how well AI and search engines can read a website, not whether ChatGPT recommends the studio."},
+    {"id": 5, "name": "Ad creative wall", "description": "Filterable gallery of Meta ads by offer, format and days running."},
+    {"id": 6, "name": "Positioning matrix", "description": "Scatter plot of studios by messaging or content activity, highlighting white space."},
+    {"id": 7, "name": "Check your studio", "description": "Visitor searches their studio name, sees a free teaser grade, unlocks the full report with an email. Studios not in the report can request research (website + email)."},
+    {"id": 8, "name": "Review sentiment explorer", "description": "Praise and complaint bars per theme with real review quotes."}
+  ],
+  "recommended_flow": {
+    "decision": "Structure the page as the member's journey, as the user proposed.",
+    "sections": [
+      {"order": 1, "stage": "Get found", "content": "Search, maps and AI readiness from the SEO + GEO audit."},
+      {"order": 2, "stage": "Get checked out", "content": "Google reviews, Instagram and TikTok."},
+      {"order": 3, "stage": "Get chosen", "content": "Meta and Google ads and offers, closing with the Say vs. Hear gap (reviews praise instructors, ads push price)."},
+      {"order": 4, "stage": "Check your studio", "content": "Lookup and email gate, scorecard grouped as Found / Checked out / Chosen."}
+    ],
+    "caveat": "Ads are also a discovery channel; mention in one line that most studio ads are conversion and retargeting ads."
+  },
+  "artifacts": [
+    {"name": "Fitness Studio Research: Dashboard Mockups", "type": "Design canvas with all 8 concepts", "url": "https://claude.ai/artifact/HRCxpZHEuARyZ28RypsEJA"},
+    {"name": "Fitness Studio Map", "type": "Working prototype of concept 1 on the real Singapore coastline", "url": "https://claude.ai/artifact/QG4sen5d35v11pZRrudjNn"},
+    {"name": "Studio Marketing Report", "type": "Full-page prototype of the recommended flow (built before the journey reorder)", "url": "https://claude.ai/artifact/PhqtWz4hbX8i6JLAiLPCRt"}
+  ],
+  "prototype_notes": [
+    "All studios, scores and quotes in the prototypes are illustrative sample data and labelled as such.",
+    "Forms show a thank-you message but send nothing yet.",
+    "Artifact pages cannot load map tiles; the live site could use Mapbox or Google Maps, or keep the clean branded map.",
+    "Styling is a neutral placeholder (off-white, charcoal, orange, blue) pending MajorForm brand colours and fonts."
+  ],
+  "studio_dataset": {
+    "file": "data/studios.csv",
+    "repository_branch": "amirul-majorform/fitnessresearch @ claude/magical-fermi-izlfxf",
+    "studios": 100,
+    "locations_covered": 310,
+    "ranking": "By number of Singapore locations, then total Google reviews",
+    "chain_size": {"chain_5_plus": 14, "multi_site_2_to_4": 53, "single_site": 33},
+    "categories": {"Pilates": 27, "HIIT / Functional": 23, "Boxing / Martial arts": 18, "Yoga": 16, "Barre / Hybrid": 9, "Indoor cycling": 7},
+    "largest_chains": ["BFT (28)", "SG Pilates (19)", "REVL Training (18)", "F45 Training (15)", "Spartans Boxing Club (12)", "Yoga Movement (9)", "Fitstop (8)"],
+    "columns": ["rank", "brand", "category", "chain_size", "locations_found", "flagship", "neighbourhood", "address", "lat", "lng", "google_rating", "google_reviews_total", "website", "google_maps_url", "instagram", "tiktok", "instagram_source", "tiktok_source", "notes", "all_locations"],
+    "coverage": {"website": "100/100", "instagram": "98/100 (78 from studio websites, 20 from Google search)", "tiktok": "62/100 (21 from studio websites, 41 from Google search)"},
+    "excluded": ["Big-box gyms (Anytime Fitness, Fitness First, Snap, Virgin Active, PURE Fitness, 24/7 Fitness, GymmBoxx)", "ActiveSG and SAFRA centres", "Physio clinics, swim schools, cycling schools, spa, golf range"],
+    "not_found": ["Ritual", "Upside Motion", "CruCycle", "Orangetheory (possibly closed)"],
+    "gaps": ["Instagram for Club Pilates and Barry's", "TikTok for 38 studios (many likely have none)", "Barry's website is the global barrys.com"]
+  },
+  "apify": {
+    "scrapers_available": ["Google Maps Reviews Scraper", "Instagram Scraper", "TikTok Scraper", "Facebook Ads Library Scraper", "Google Ads Scraper", "Google Search Results Scraper", "Semrush Scraper"],
+    "runs_so_far": [
+      {"step": "Google Maps search for studios (2 runs)", "actor": "compass/crawler-google-places", "cost_usd": 5.0},
+      {"step": "Social links from studio websites", "actor": "vdrmota/contact-info-scraper", "cost_usd": 0.67},
+      {"step": "Google searches for missing handles", "actor": "apify/google-search-scraper", "cost_usd": 0.50}
+    ],
+    "total_cost_usd_approx": 6.5,
+    "note": "Raw data matches Signal's scrapers, but Signal's analysis logic is not visible here; share an example Signal output to keep labels consistent."
+  },
+  "data_needed_per_stage": {
+    "get_found": ["SEO score", "GEO / AI readiness score", "Pass or fail per audit check (crawlable, schema, FAQ, prices as text, reviews markup, instructor bios)"],
+    "get_checked_out": ["Google rating, review count, replies to reviews", "Review themes with positive and negative counts, example quotes", "Instagram and TikTok followers, posts per week, engagement, content themes"],
+    "get_chosen": ["Active ads, days running, format", "Offer or hook per ad", "Ad themes (price, results, instructors, community)"]
+  },
+  "responsibilities": {
+    "user": ["Run the 100 websites through the SEO + GEO audit and export results (CSV or JSON)", "Decide the open questions below"],
+    "claude": ["Run Apify scrapers for reviews, social and ads", "Analyse into the report dataset", "Rebuild the page in journey order with real data"]
+  },
+  "open_decisions": [
+    "Chains with per-location accounts (BFT, F45, Fitstop): track the global account or one flagship location account?",
+    "Name all studios publicly, only top performers, or reveal others only when they look themselves up?",
+    "Where leads go (HubSpot, Mailchimp, Google Sheet or other CRM)",
+    "MajorForm brand colours, fonts and logo for the final styling",
+    "Whether to add big-box gyms as a separate group"
+  ],
+  "next_steps": [
+    {"step": 1, "owner": "user", "task": "Run SEO + GEO audit on the 100 websites"},
+    {"step": 2, "owner": "user", "task": "Answer the open decisions"},
+    {"step": 3, "owner": "claude", "task": "Test review, social and ad scrapers on 3 studios to confirm cost (on hold until the user says go)"},
+    {"step": 4, "owner": "claude", "task": "Full scrape and analysis for all 100 studios"},
+    {"step": 5, "owner": "claude", "task": "Rebuild the Studio Marketing Report in journey order (Found, Checked out, Chosen, Check your studio) with real data"}
+  ]
+}
